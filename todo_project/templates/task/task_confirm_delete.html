@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+    <div class="card border-danger">
+        <div class="card-header bg-danger text-white">
+            <h3>Delete Task</h3>
+        </div>
+        <div class="card-body">
+            <p>Are you sure you want to delete "<strong>{{ object }}</strong>"?</p>
+            <form method="post" class="d-inline">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Yes, Delete</button>
+            </form>
+            <a href="{% url 'task:task-list' %}" class="btn btn-secondary ms-2">Cancel</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
