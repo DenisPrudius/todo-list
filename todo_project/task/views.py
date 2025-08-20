@@ -1,0 +1,37 @@
+from django.shortcuts import  redirect
+from django.urls import reverse_lazy
+from django.views import generic
+
+from .forms import TaskForm
+from .models import Task
+
+
+class TaskListView(generic.ListView):
+    model = Task
+    template_name = "task/task_list.html"
+    context_object_name = "tasks"
+    ordering = ["is_done", "-datetime"]
+
+
+class TaskCreateView(generic.CreateView):
+    model = Task
+    form_class = TaskForm
+    template_name = "task/task_form.html"
+    success_url = reverse_lazy("task:task-list")
+
+class TaskUpdateView(generic.UpdateView):
+        model = Task
+        form_class = TaskForm
+        template_name = "task/task_form.html"
+        success_url = reverse_lazy("task:task-list")
+
+class TaskDeleteView(generic.DeleteView):
+        model = Task
+        template_name = "task/task_confirm_delete.html"
+        success_url = reverse_lazy("task:task-list")
+
+def toggle_task_status(request, pk):
+    task = Task.objects.get(pk=pk)
+    task.is_done = not task.is_done
+    task.save()
+    return redirect("task:task-list")
